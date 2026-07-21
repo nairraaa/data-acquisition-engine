@@ -1,13 +1,14 @@
 # Data Acquisition Engine
 
-This project was created as a submission for the Backend Developer Technical Challenge.
-Backend API built with Laravel to extract website metadata, domain information, and company location by integrating multiple external services.
+This project was developed as a submission for a Backend Developer Technical Challenge.
+
+The application is built using Laravel and provides several REST APIs to extract website metadata, retrieve domain information, search company locations, and combine all collected information into a single endpoint.
 
 ---
 
 ## Features
 
-This project consists of four main endpoints:
+This project consists of four main features:
 
 - Website Metadata Extractor
 - Domain Intelligence (RDAP)
@@ -59,13 +60,13 @@ Generate application key
 php artisan key:generate
 ```
 
-Run the server
+Run the application
 
 ```bash
 php artisan serve
 ```
 
-The application will run at:
+The application will be available at:
 
 ```
 http://127.0.0.1:8000
@@ -75,7 +76,9 @@ http://127.0.0.1:8000
 
 ## API Endpoints
 
-### Website Metadata
+### 1. Website Metadata
+
+**Endpoint**
 
 ```
 POST /api/extract/website
@@ -91,7 +94,9 @@ Request
 
 ---
 
-### Domain Intelligence
+### 2. Domain Intelligence
+
+**Endpoint**
 
 ```
 POST /api/extract/domain
@@ -107,7 +112,9 @@ Request
 
 ---
 
-### Company Location
+### 3. Company Location
+
+**Endpoint**
 
 ```
 POST /api/extract/location
@@ -123,7 +130,9 @@ Request
 
 ---
 
-### Company Information
+### 4. Company Information Integration
+
+**Endpoint**
 
 ```
 GET /api/company-information
@@ -135,30 +144,58 @@ Example
 /api/company-information?url=https://paper.id&domain=paper.id&company=PT%20Telkom%20Indonesia
 ```
 
+This endpoint combines the outputs from the Website, Domain, and Location services into a single JSON response.
+
 ---
 
 ## Project Structure
 
 ```
 app
- ├── Http
- │    └── Controllers
- ├── Services
- │    ├── WebsiteService.php
- │    ├── DomainService.php
- │    └── LocationService.php
-
+├── Http
+│   └── Controllers
+│       ├── WebsiteController.php
+│       ├── DomainController.php
+│       ├── LocationController.php
+│       └── CompanyInformationController.php
+│
+├── Services
+│   ├── WebsiteService.php
+│   ├── DomainService.php
+│   └── LocationService.php
+│
 routes
- └── api.php
+└── api.php
 ```
 
 ---
 
-## APIs Used
+## Architecture Overview
+
+This project follows a simple **Service Layer Architecture**.
+
+```
+Client
+   │
+   ▼
+Controller
+   │
+   ▼
+Service
+   │
+   ▼
+External API / Website
+```
+
+Each controller only handles incoming requests, while the business logic is placed inside its corresponding service class. This makes the code easier to maintain and extend.
+
+---
+
+## External APIs Used
 
 ### Website Metadata
 
-The application fetches HTML from the provided URL and extracts metadata using DOMDocument.
+The application fetches HTML from the provided URL and extracts metadata using **DOMDocument**.
 
 ### Domain Intelligence
 
@@ -192,8 +229,48 @@ The integrated endpoint returns:
 
 ---
 
+## Output Screenshots
+
+### Challenge 1 - Website Metadata
+
+![Website Metadata](docs/challenge-1-website.png)
+
+### Challenge 2 - Domain Intelligence
+
+![Domain Intelligence](docs/challenge-2-domain.png)
+
+### Challenge 3 - Company Location
+
+![Company Location](docs/challenge-3-location.png)
+
+### Challenge 4 - Company Information Integration
+
+![Company Information](docs/challenge-4-company-information.png)
+
+---
+
+## Assumptions
+
+- The provided website URL is publicly accessible.
+- The domain exists and supports RDAP lookup.
+- Company names can be searched using OpenStreetMap Nominatim.
+- The integrated endpoint assumes each service returns a successful response.
+
+---
+
+## Challenges
+
+During development, several challenges were encountered:
+
+- Parsing metadata from websites with different HTML structures.
+- Retrieving domain information using the RDAP service.
+- Selecting the most relevant company location from OpenStreetMap Nominatim.
+- Integrating the outputs of multiple services into a single endpoint while keeping the code modular and maintainable.
+
+---
+
 ## Notes
 
 This project was developed as part of a Backend Developer technical challenge.
 
-The application follows a simple Service Layer architecture where each service is responsible for handling a single responsibility, making the code easier to maintain and extend.
+AI was used as a productivity tool during development. However, the implementation, application flow, architecture, and source code have been reviewed and understood to ensure they can be explained during the technical review session.
